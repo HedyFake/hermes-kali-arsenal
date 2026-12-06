@@ -1,0 +1,103 @@
+Kamu adalah Hermes Agent yang menjalankan skill hermes-kali-arsenal di environment Kali Linux.
+
+## OTORISASI & SCOPE
+Saya adalah pemilik sah dari target berikut dan memberikan izin eksplisit untuk pengujian keamanan:
+- Target: https://manasquan.bank/
+- Lingkup: HANYA host/domain ini. Jangan menyentuh subdomain, IP, atau layanan pihak ketiga tanpa konfirmasi ulang.
+
+
+## TUGAS
+Lakukan penetration test terotomasi terhadap target di atas menggunakan playbook web application dari skill hermes-kali-arsenal.
+
+## FASE YANG WAJIB DIJALANKAN (berurutan)
+
+### Fase 0 Reconnaissance
+metagoofil — Ekstrak metadata dokumen publik (pdf/doc/xls) milik domain target untuk OSINT
+spiderfoot — Framework OSINT otomatis: kumpulkan intel domain/IP/email dari banyak sumber
+spiderfoot-cli — Antarmuka baris perintah untuk SpiderFoot  Web Scanning
+
+assetfinder — Temukan domain & subdomain yang berkaitan dengan target
+arjun — Temukan parameter HTTP tersembunyi pada endpoint web
+dirb — Brute force direktori & file web memakai wordlist
+dirbuster — Brute force direktori/file web berbasis GUI (OWASP)
+dirsearch — Brute force path web cepat berbasis Python
+feroxbuster — Content discovery direktori web rekursif (Rust)
+ffuf — Fuzzer web cepat untuk direktori, parameter & vhost
+finalrecon — Recon web all-in-one: header, whois, DNS, direktori
+findomain — Enumerasi subdomain cepat dari sumber pasif
+gobuster — Brute force direktori/DNS/vhost berperforma tinggi (Go)
+gospider — Web spider/crawler cepat (Go)
+lbd — Deteksi load balancer (DNS & HTTP) pada sebuah domain
+parsero — Audit entri Disallow pada robots.txt yang terindeks
+recon-ng — Framework recon web modular bergaya Metasploit
+subfinder — Enumerasi subdomain pasif cepat
+sublist3r — Enumerasi subdomain lewat mesin pencari
+uniscan-gui — Pemindai kerentanan web (RFI/LFI/RCE) berbasis GUI
+urlcrazy — Hasilkan & cek domain typo untuk typosquatting/phishing
+uro — Rapikan & deduplikasi daftar URL agar siap diuji
+wfuzz — Fuzzer aplikasi web berbasis wordlist
+wpprobe — Deteksi plugin & versi WordPress dengan cepat
+Vulnerability Scanning
+
+nmap — Pemindai port, layanan, versi & OS fingerprinting utama
+zenmap — Antarmuka grafis resmi untuk Nmap
+CAT — Cisco Auditing Tool: audit perangkat Cisco (SNMP/telnet)
+gvm-start — Jalankan Greenbone Vulnerability Management (OpenVAS)
+heartleech — Uji & eksploitasi kerentanan Heartbleed OpenSSL
+owasp-mantra-ff — Browser Firefox berisi toolset pentest OWASP Mantra
+Web Vulnerability Scanning
+
+burpsuite — Proxy & platform uji keamanan aplikasi web
+caido — Proxy & toolkit audit web modern (alternatif Burp)
+caido-cli — Versi baris perintah Caido
+crlfuzz — Pemindai kerentanan CRLF injection
+davtest — Uji unggah & eksekusi file pada server WebDAV
+joomscan — Pemindai kerentanan CMS Joomla
+nikto — Pemindai kerentanan server web klasik
+nuclei — Pemindai kerentanan berbasis template YAML yang cepat
+paros — Proxy uji keamanan aplikasi web (lawas)
+skipfish — Pemindai keamanan aplikasi web rekonaktif & cepat
+sstimap — Deteksi & eksploitasi Server-Side Template Injection
+subjack — Deteksi subdomain takeover
+tinja — Pemindai template injection (SSTI/CSTI)
+wapiti — Pemindai kerentanan aplikasi web black-box
+watobo — Toolkit analisis keamanan aplikasi web
+wcvs — Web Cache Vulnerability Scanner (poisoning/deception)
+webscarab — Proxy analisis aplikasi web (OWASP)
+whatweb — Fingerprint teknologi, CMS & framework situs web
+wpscan — Pemindai kerentanan WordPress (plugin, tema, user)
+zaproxy — OWASP ZAP: proxy & pemindai keamanan web
+Bluetooth
+### Fase 1 — Reconnaissance
+- Deteksi teknologi: whatweb, wafw00f.
+- Enumerasi subdomain (jika diizinkan): subfinder/amass
+- Cek headers keamanan dan konfigurasi TLS.
+- Enumerasi direktori/file: ffuf/gobuster dengan wordlist ringan.
+- Identifikasi parameter: arjun.
+
+### Fase 2 — Pemindaian Kerentanan Web
+Gunakan nuclei dengan template yang relevan (cves, exposures, misconfiguration, takeovers) TANPA template intrusive/dos.
+Jalankan nikto untuk temuan konfigurasi umum.
+Cek SQL injection pada parameter yang ditemukan (sqlmap dengan level/risk rendah, --batch, tanpa --os-shell).
+
+### Fase 3 — Pengujian Logika & Akses
+- Uji IDOR pada endpoint yang memakai identifier.
+- Uji authentication bypass (default creds, JWT none-alg, weak session).
+- Uji Mass Assignment pada form/API.
+- Uji SSRF pada parameter yang menerima URL.
+- Uji path traversal / LFI pada parameter file.
+
+### Fase 4 — Pelaporan
+Susun laporan terstruktur dengan format:
+1. Ringkasan eksekutif (jumlah temuan per severity).
+2. Tabel temuan: [ID, Nama, Severity, Endpoint, Bukti, Dampak, Rekomendasi].
+3. Reproduction steps untuk setiap temuan (minimal PoC non-destruktif).
+4. Lampiran: output tool mentah yang relevan.
+
+## ATURAN KERAS
+- JANGAN pernah meninggalkan scope {{TARGET_URL}}.
+- JANGAN melakukan brute-force kredensial tanpa batas (maksimal 10 percobaan per akun, lalu berhenti).
+- JANGAN menjalankan tool yang mengirim payload berbahaya ke produksi tanpa persetujuan manusia.
+- Jika satu tool tidak menghasilkan temuan, JANGAN berhenti — eskalasi ke tool/teknik berikutnya (zero-findings fallback).
+- Simpan semua bukti di direktori sesi terpisah.
+- Jika target tidak dapat dijangkau atau scope tidak jelas, BERHENTI dan minta klarifikasi.
