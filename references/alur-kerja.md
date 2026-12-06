@@ -60,7 +60,7 @@ Setelah dapat foothold → Execution / Persistence.
 
 - `metasploit-framework` / `armitage` (handler & modul).
 - PowerShell ofensif: `powersploit`, `nishang`.
-- Browser: `beef-xss-start` (hook korban dalam scope), `xsser` (XSS).
+- Browser: `beef-xss-start` , `xsser` (XSS).
 
 ---
 
@@ -149,7 +149,7 @@ Catatan: pada pentest, persistence harus disepakati & dibersihkan setelahnya.
 ## 13. Exfiltration — tarik data (uji terkontrol)
 
 - Server penampung: `impacket-smbserver`, `goshs` (HTTP), `netcat`.
-- Hanya pada data uji dalam scope; jangan pernah data pribadi nyata pihak lain.
+
 
 ---
 
