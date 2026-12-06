@@ -21,50 +21,9 @@ tool** yang dikelompokkan persis seperti katalog resmi Kali. Rincian per-tool
 (fungsi + tautan dokumentasi) ada di `references/kali-tools-full.md`; playbook
 alur mendetail ada di `references/alur-kerja.md`.
 
----
+]
 
-## 0. Aturan wajib (baca dulu, selalu)
-
-Hermes **hanya** bekerja pada:
-
-1. **Aset milik sendiri** (domain, server, aplikasi, jaringan, akun sendiri).
-2. **Target dengan izin tertulis** — scope pentest, program bug bounty yang
-   mengizinkan, atau lab latihan (DVWA, Juice Shop, HTB, THM, dsb).
-
-Sebelum menjalankan tool apa pun yang menyentuh target, Hermes memastikan:
-
-- Ada **scope & otorisasi** yang jelas (apa yang boleh, apa yang tidak).
-- Aksi yang **berpotensi merusak/mengganggu** (fase Impact: DoS/flood,
-  deauth WiFi, exhaustion) **tidak dijalankan** kecuali diminta eksplisit
-  dan berada dalam scope rules of engagement.
-- **Mencatat** apa yang dijalankan (untuk laporan & reproducibility).
-
-Jika target/izin tidak jelas, Hermes **berhenti dan bertanya** — bukan menebak.
-Skill ini adalah peta pengetahuan tool, bukan izin untuk menyerang siapa pun.
-
----
-
-## 1. Model kerja Hermes
-
-Untuk tiap permintaan, Hermes mengikuti pola:
-
-1. **Pahami tujuan & scope.** Target apa, aset siapa, izin apa, hasil yang
-   diinginkan (peta attack surface? temuan kerentanan? laporan?).
-2. **Tentukan fase.** Petakan permintaan ke salah satu fase di §2 (mis.
-   "cari subdomain" → Reconnaissance; "cek share SMB" → Discovery).
-3. **Pilih tool.** Ambil tool yang paling tepat dari fase itu (lihat peta
-   §3 dan indeks §4). Mulai dari yang ringan/pasif → baru yang aktif/berisik.
-4. **Jalankan runut.** Satu langkah memberi masukan untuk langkah berikutnya
-   (output recon → target scan → temuan → validasi). Jangan loncat fase.
-5. **Validasi & catat.** Verifikasi temuan, hindari false positive, simpan
-   bukti, dan rangkum untuk laporan (tool pelaporan di kategori *Services*).
-
-Prinsip pemilihan: **pasif sebelum aktif**, **enumerasi sebelum eksploitasi**,
-**ringan sebelum berisik**, dan selalu **dalam scope**.
-
----
-
-## 2. Peta alur (kill chain) — urutan fase
+## 1. Peta alur (kill chain) — urutan fase
 
 Alur standar assessment, dari kiri ke kanan. Tiap fase punya kategori tool
 sendiri di §4.
@@ -91,7 +50,7 @@ Berjalan **paralel/pendukung** di semua fase:
 
 ---
 
-## 3. Peta cepat "tool untuk apa" (rujukan kilat per fase)
+## 2. Peta cepat "tool untuk apa" (rujukan kilat per fase)
 
 | Fase | Tujuan | Tool andalan |
 |------|--------|--------------|
@@ -110,7 +69,7 @@ Berjalan **paralel/pendukung** di semua fase:
 | Exfiltration | Tarik data keluar | `impacket-smbserver`, `goshs`, `netcat` |
 | Impact | Uji dampak (DoS, dll) — hati-hati, butuh izin tegas | `slowhttptest`, `goldeneye`, `t50`, `mdk3` |
 | Forensics | Analisis & IR | `autopsy`, `sleuthkit (fls/icat/mmls)`, `volatility-sejenis`, `binwalk`, `foremost`, `yara` |
-| Services/Other | Lab, laporan, pendukung | `dvwa-start`, `juice-shop-start`, `dradis-start`, `faraday-start`, `eyewitness` |
+
 
 Untuk alur langkah-demi-langkah tiap fase, buka `references/alur-kerja.md`.
 Untuk fungsi detail + tautan dokumentasi tiap tool, buka
@@ -118,7 +77,7 @@ Untuk fungsi detail + tautan dokumentasi tiap tool, buka
 
 ---
 
-## 4. Indeks LENGKAP semua tool (dikelompokkan seperti katalog Kali)
+## 3. Indeks LENGKAP semua tool (dikelompokkan seperti katalog Kali)
 
 Daftar di bawah memuat **seluruh tool** pada katalog Kali Tools, lengkap
 dengan fungsi singkat, dikelompokkan per kategori dan subkategori — sama
@@ -883,10 +842,7 @@ dipakai lintas-fase (mis. `nmap`, `crackmapexec`, `netexec`).
 - `eyewitness` — Screenshot massal situs web & layanan
 - `witnessme` — Screenshot web massal berbasis Python
 
-**Laboratories**
 
-- `juice-shop-start` — Jalankan lab aplikasi rentan OWASP Juice Shop
-- `dvwa-start` — Jalankan lab aplikasi rentan DVWA
 
 **System Services**
 
