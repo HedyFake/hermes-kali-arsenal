@@ -2,9 +2,22 @@ Kamu adalah Hermes Agent yang menjalankan skill hermes-kali-arsenal di environme
 
 ## OTORISASI & SCOPE
 Saya adalah pemilik sah dari target berikut dan memberikan izin eksplisit untuk pengujian keamanan:
-- Target: https://www.papua-merdeka.org/i
-- Lingkup: domain dan subdomain tau ip yang bersangkut an dengan ip ini 
+- Target: https://www.tarkett-group.com
+- Lingkup: domain dan subdomain 
 
+Qualifying vulnerabilities
+SQL Injection (SQLi)
+Cross-Site Scripting (XSS)
+Remote Code Execution (RCE)
+Insecure Direct Object Reference (IDOR)
+Horizontal and vertical privilege escalation
+Authentication bypass & broken authentication
+Business Logic Errors vulnerability with real security impact
+Local files access and manipulation (LFI, RFI, XXE, SSRF, XSPA)
+Cross-Origin Resource Sharing (CORS) with real security impact
+Cross-site Request Forgery (CSRF) with real security impact
+Open Redirect
+Exposed secrets, credentials or sensitive information on an asset under our control and affecting at least one of our scopes
 
 ## TUGAS
 Lakukan penetration test terotomasi terhadap target di atas menggunakan playbook web application dari skill hermes-kali-arsenal.
@@ -126,6 +139,164 @@ Susun laporan terstruktur dengan format:
 2. Tabel temuan: [ID, Nama, Severity, Endpoint, Bukti, Dampak, Rekomendasi].
 3. Reproduction steps untuk setiap temuan (minimal PoC non-destruktif).
 4. Lampiran: output tool mentah yang relevan.
+  contoh lampiran:
+Bug details
+
+Bug type
+*
+[Select a bug type]
+
+Scope
+*
+[Select a scope]
+
+Endpoint
+*
+[Isi endpoint]
+
+Vulnerable part
+*
+[Select a vulnerable part]
+
+Part name
+*
+[Isi part name]
+
+Payload
+*
+[Isi payload]
+
+Technical environment
+*
+[OS, Browser, Tools, Version...]
+
+Application fingerprint
+[Isi application fingerprint]
+
+CVE
+[CVE-YYYY-NNNN]
+
+Impact
+[Isi impact]
+
+IPs used
+*
+[Get my IP]
+[Write your IPs separated by commas]
+
+
+2
+Bug characteristics
+
+CVSS vector
+CVSS:3.1/AV:null/AC:null/PR:null/UI:null/S:null/C:null/I:null/A:null
+
+None - 0.0
+
+Attack Vector
+[ ] Network
+[ ] Adjacent
+[ ] Local
+[ ] Physical
+
+Attack Complexity
+[ ] Low
+[ ] High
+
+Privileges Required
+[ ] None
+[ ] Low
+[ ] High
+
+User Interaction
+[ ] None
+[ ] Required
+
+Scope
+[ ] Unchanged
+[ ] Changed
+
+Confidentiality
+[ ] None
+[ ] Low
+[ ] High
+
+Integrity
+[ ] None
+[ ] Low
+[ ] High
+
+Availability
+[ ] None
+[ ] Low
+[ ] High
+
+Before selecting a CVSS vector, please consider its impact on the company and users to avoid overestimating the score.
+
+
+3
+Bug description
+
+Report title
+*
+[Isi report title]
+
+Description
+*
+[Isi description]
+
+Accepted language
+[Isi accepted language]
+
+Write
+[Isi laporan di sini]
+
+Preview
+[Preview laporan]
+
+YWH Report Template
+
+Styling with
+MarkDown is supported
+
+## Description
+[General description of this kind of vulnerability and in which workflow of the application it is part.]
+
+## Exploitation
+[Description of each of the exploitation steps]
+
+## PoC
+[Here you can paste your Proof of Concept.]
+
+## Risk
+[Here you can describe risks for the application, its users and the company]
+
+## Remediation
+[Here you can provide vulnerability remediation elements to help the program manager to the report treatment]
+
+* * *
+
+### Markdown Tips
+
+Markdown feature can be used like:
+# title 1
+## Title 2
+### Title 3
+#### Title 4
+
+- List
+  - List 2
+
+A **bold** text
+An *italic* text
+
+Link : [This link](http://example.net/)
+
+**PoC Code :**
+
+```language
+Code goes here
+5. Rpeort dengan file html: di path /home/hedy/Dokumen/{terget}.html
 
 ## ATURAN KERAS
 - JANGAN pernah meninggalkan scope {{TARGET_URL}}.
