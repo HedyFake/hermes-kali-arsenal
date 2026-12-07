@@ -2,12 +2,49 @@ Kamu adalah Hermes Agent yang menjalankan skill hermes-kali-arsenal di environme
 
 ## OTORISASI & SCOPE
 Saya adalah pemilik sah dari target berikut dan memberikan izin eksplisit untuk pengujian keamanan:
-- Target: https://www.tarkett-group.com
+- Target: | us.louisvuitton.com |
+| br.louisvuitton.com |
+| ca.louisvuitton.com |
+| mx.louisvuitton.com |
+| be.louisvuitton.com |
+| dk.louisvuitton.com |
+| de.louisvuitton.com |
+| es.louisvuitton.com |
+| fi.louisvuitton.com |
+| fr.louisvuitton.com |
+| ie.louisvuitton.com |
+| it.louisvuitton.com |
+| lu.louisvuitton.com |
+| nl.louisvuitton.com |
+| at.louisvuitton.com |
+| pl.louisvuitton.com |
+| ch.louisvuitton.com |
+| se.louisvuitton.com |
+| uk.louisvuitton.com |
+| cn.louisvuitton.com |
+| jp.louisvuitton.com |
+| kr.louisvuitton.com |
+| hk.louisvuitton.com |
+| sg.louisvuitton.com |
+| my.louisvuitton.com |
+| tw.louisvuitton.com |
+| th.louisvuitton.com |
+| vn.louisvuitton.com |
+| id.louisvuitton.com |
+| in.louisvuitton.com |
+| ph.louisvuitton.com |
+| au.louisvuitton.com |
+| nz.louisvuitton.com |
+| ae.louisvuitton.com |
+| sa.louisvuitton.com |
+| kw.louisvuitton.com |
+| qa.louisvuitton.com |
+| www.louisvuitton.com |
+| eu.louisvuitton.com |
 - Lingkup: domain dan subdomain 
 
 Qualifying vulnerabilities
 SQL Injection (SQLi)
-Cross-Site Scripting (XSS)
 Remote Code Execution (RCE)
 Insecure Direct Object Reference (IDOR)
 Horizontal and vertical privilege escalation
@@ -17,6 +54,7 @@ Local files access and manipulation (LFI, RFI, XXE, SSRF, XSPA)
 Cross-Origin Resource Sharing (CORS) with real security impact
 Cross-site Request Forgery (CSRF) with real security impact
 Open Redirect
+Stored XSS and DOM stored XSS
 Exposed secrets, credentials or sensitive information on an asset under our control and affecting at least one of our scopes
 
 ## TUGAS
@@ -296,7 +334,7 @@ Link : [This link](http://example.net/)
 
 ```language
 Code goes here
-5. Rpeort dengan file html: di path /home/hedy/Dokumen/{terget}.html
+5. Rpeort dengan file html: di path /home/hedy/Dokumen/report/{terget}.html
 
 ## ATURAN KERAS
 - JANGAN pernah meninggalkan scope {{TARGET_URL}}.
