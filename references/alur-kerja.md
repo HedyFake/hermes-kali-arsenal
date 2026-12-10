@@ -2,10 +2,7 @@
 
 Panduan metodologi (bukan daftar perintah siap-tembak). Tujuannya agar Hermes
 menjalankan tiap fase **runut dan masuk akal**, memilih tool yang tepat, dan
-tahu output satu langkah jadi masukan langkah berikutnya. Semua hanya untuk
-**aset sendiri / target berizin tertulis**. Fase yang berpotensi merusak
-(Impact) butuh izin eksplisit dalam rules of engagement.
-
+tahu output satu langkah jadi masukan langkah berikutnya. 
 ---
 
 ## 1. Reconnaissance — kenali permukaan serang
