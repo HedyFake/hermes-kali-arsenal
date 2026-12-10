@@ -45,7 +45,7 @@ Siapkan payload, tooling, dan pahami target lewat RE.
 Pilih vektor sesuai temuan recon.
 
 - **Web/DB:** `sqlmap` (SQLi), `commix` (command injection), `jsql`.
-- **Social engineering (berizin):** `setoolkit`, `gophish-start` (phishing).
+- **Social engineering :** `setoolkit`, `gophish-start` (phishing).
 - **Framework exploit:** `metasploit-framework` untuk kerentanan layanan.
 - **App server spesifik:** `jboss-linux`/`jboss-win`.
 
