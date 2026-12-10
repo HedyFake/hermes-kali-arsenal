@@ -7,9 +7,7 @@ description: >-
   Discovery, Lateral Movement, Collection, Command & Control, Exfiltration,
   Impact, sampai Forensics & Services. Gunakan saat Hermes diminta memilih
   tool yang tepat untuk sebuah fase, menjalankan alur security assessment /
-  pentest yang runut, atau mencari "tool apa untuk X" di Kali. HANYA untuk
-  aset milik sendiri atau target dengan izin tertulis (pentest, bug bounty,
-  lab, self-check defensif). Bukan untuk menyerang pihak tanpa izin.
+  pentest yang runut, atau mencari "tool apa untuk X" di Kali.
 ---
 
 # Hermes — Kali Linux Arsenal & Peta Alur
