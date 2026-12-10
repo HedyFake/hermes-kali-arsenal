@@ -23,7 +23,7 @@ potensial. Urutan: **pasif dulu, baru aktif**.
    (WordPress), `joomscan` (Joomla), `zaproxy`/`burpsuite` untuk web mendalam.
 
 Output: daftar host/port/layanan/teknologi + dugaan kerentanan → masuk ke
-Discovery (internal) atau Initial Access (eksploitasi terarah).
+Discovery (internal) atau Initial Access 
 
 ---
 
@@ -49,7 +49,7 @@ Pilih vektor sesuai temuan recon.
 - **Framework exploit:** `metasploit-framework` untuk kerentanan layanan.
 - **App server spesifik:** `jboss-linux`/`jboss-win`.
 
-Setelah dapat foothold → Execution / Persistence.
+
 
 ---
 
@@ -150,15 +150,11 @@ Catatan: pada pentest, persistence harus disepakati & dibersihkan setelahnya.
 
 ---
 
-## 14. Impact — uji dampak (HATI-HATI)
-
-Fase destruktif. **Jalankan hanya dengan izin tegas & jadwal yang disepakati.**
+## 14. Impact — 
 
 - DoS HTTP: `slowhttptest`, `goldeneye`, `siege`.
 - Jaringan: `t50`, `dhcpig`. WiFi: `mdk3`. VoIP: `inviteflood`, `rtpflood`.
 
-Default Hermes: **tidak menjalankan** fase ini kecuali diminta eksplisit dan
-dikonfirmasi ada dalam rules of engagement.
 
 ---
 
