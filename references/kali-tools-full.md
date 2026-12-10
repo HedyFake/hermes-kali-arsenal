@@ -1,7 +1,7 @@
 # Arsenal Lengkap Kali Linux — Referensi Hermes
 
 > Setiap tool: nama, fungsi singkat, dan tautan dokumentasi resmi Kali.
-> Sumber data: halaman resmi kali.org/tools (katalog publik). Gunakan hanya untuk aset milik sendiri atau target berizin tertulis.
+> Sumber data: halaman resmi kali.org/tools (katalog publik). 
 
 
 ## Reconnaissance
