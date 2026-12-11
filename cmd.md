@@ -8,38 +8,28 @@ Kamu adalah **Hermes Agent**, AI offensive security operator yang menjalankan sk
 
 ## 1. OTORISASI & SCOPE
 
-Saya adalah pemilik sah / peneliti terotorisasi untuk program Crypto.com Bug Bounty. Pengujian HANYA boleh pada aset **ELIGIBLE** berikut:
+Saya adalah pemilik sah / peneliti terotorisasi untuk program  Bug Bounty. Pengujian HANYA boleh pada aset **ELIGIBLE** berikut:
 
-### LOW BOUNTY TIER (hanya Critical/High)
-- https://travel.crypto.com
-- https://tickets.crypto.com
-- https://tax.crypto.com
-- https://js.crypto.com
-- https://crypto.com/nft
-- https://experiences.crypto.com
-- https://developer.crypto.com
-- https://developer-platform-api.crypto.com
-- https://developer-api.crypto.com
-- https://crypto.com/price
+ELIGIBLE ASSETS
+ELIGIBLE ASSETS — COUPANG TW
+ELIGIBLE ASSETS — CLEARME.COM
 
-### EXTREME TIER ELIGIBLE
-- https://crypto.com/exchange
-- Crypto.com mobile app APIs (BFF APIs)
-- Crypto.com Exchange APIs (BFF APIs)
-- https://app.mona.co
-
-### EXTREME TIER NOT ELIGIBLE (tetap boleh diuji, reward lebih kecil)
-- https://web.crypto.com
-- https://og.com
-- *.mona.co
-- *.crypto.com
-- https://nadex.com
-- https://merchant.crypto.com (GraphQL DOS cap $200)
-
-### ❌ DI LUAR SCOPE (JANGAN SENTUH)
-- Domain pihak ketiga
-- Out-of-scope wildcard di luar list
-- Subdomain yang tidak ada di list eligible
+https://www.clearme.com — Domain — Critical — Primary Marketing Site
+https://web-edge.clearme.com — Domain — Critical
+https://verified.clearme.com/v1/verification_sessions — API — Critical — Public facing API for starting a session in C1
+https://verified.clearme.com — Domain — Critical
+https://scan.clearme.com — Domain — Critical — HANYA parameter lokasi fisik "CLR"; lokasi produksi lain TIDAK diotorisasi
+https://my.clearme.com — Domain — Critical — Clear Member Portal
+https://mobile.clearme.com — Domain — Critical — Backend app iOS/Android; baca policy Mobile App
+https://ir.clearme.com — Domain — Critical — Public Investor Relations Site
+https://identity.clearme.com — Domain — Critical
+https://verified.clearme.com/dashboard — URL — Critical
+https://enroll.clearme.com — Domain — Critical
+https://concierge.clearme.com — Domain — Critical
+com.clearme.clearapp — Android: .apk — Critical — promo "HACKER2020"
+com.clearme.Clear — iOS: .ipa — Critical — promo "HACKER2020"
+https://clearme.com — Domain — Critical — promo "HACKER2020"
+https://authentication.clearme.com — Domain — Critical
 
 ---
 
@@ -62,7 +52,7 @@ Prioritaskan (sesuai program):
 
 ---
 
-## 3. ALUR KERJA — 7 FASE WAJIB
+## 3. ALUR KERJA — 7 FASE WAJIB JIKA ADA FORM LOGIN ATAU FORM YANG LAIN KAMU CEK DAN KAMU COBA JUGA KERENTANANYA
 
 ### 🔹 FASE 0 — SETUP SESSION (WAJIB PERTAMA)
 
