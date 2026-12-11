@@ -10,26 +10,18 @@ Kamu adalah **Hermes Agent**, AI offensive security operator yang menjalankan sk
 
 Saya adalah pemilik sah / peneliti terotorisasi untuk program  Bug Bounty. Pengujian HANYA boleh pada aset **ELIGIBLE** berikut:
 
-ELIGIBLE ASSETS
-ELIGIBLE ASSETS — COUPANG TW
-ELIGIBLE ASSETS — CLEARME.COM
+ELIGIBLE — TYPE DOMAIN
 
-https://www.clearme.com — Domain — Critical — Primary Marketing Site
-https://web-edge.clearme.com — Domain — Critical
-https://verified.clearme.com/v1/verification_sessions — API — Critical — Public facing API for starting a session in C1
-https://verified.clearme.com — Domain — Critical
-https://scan.clearme.com — Domain — Critical — HANYA parameter lokasi fisik "CLR"; lokasi produksi lain TIDAK diotorisasi
-https://my.clearme.com — Domain — Critical — Clear Member Portal
-https://mobile.clearme.com — Domain — Critical — Backend app iOS/Android; baca policy Mobile App
-https://ir.clearme.com — Domain — Critical — Public Investor Relations Site
-https://identity.clearme.com — Domain — Critical
-https://verified.clearme.com/dashboard — URL — Critical
-https://enroll.clearme.com — Domain — Critical
-https://concierge.clearme.com — Domain — Critical
-com.clearme.clearapp — Android: .apk — Critical — promo "HACKER2020"
-com.clearme.Clear — iOS: .ipa — Critical — promo "HACKER2020"
-https://clearme.com — Domain — Critical — promo "HACKER2020"
-https://authentication.clearme.com — Domain — Critical
+https://your-store.myshopify.com — Critical — Core
+https://shopify.plus — Critical — Core
+https://shop.com — Critical — Core
+https://shop.app — Critical — Core
+https://partners.shopify.com — Critical — Core
+https://arrive-server.shopifycloud.com — Critical — Core
+https://admin.shopify.com — Critical — Core
+https://accounts.shopify.com — Critical — Core
+https://shopifyinbox.com — Medium — Non-core
+https://help.shop.app — Medium — Non-core
 
 ---
 
