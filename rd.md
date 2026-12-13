@@ -2,8 +2,29 @@
 
 > **Target placeholder:**
 
-> Dokumen ini adalah metodologi + pohon-keputusan untuk agent. Setiap fase punya:
-> **Tujuan → Tool/Command → Sinyal (apa yang bikin "lanjut") → Eskalasi (ke fase mana).**
+ELIGIBLE — TYPE DOMAIN
+
+https://www.royalarena.dk — Critical — no automated scanning on checkout/payment flows
+https://www.onthewaterfrontfestival.com — Critical — no automated scanning on checkout/payment flows
+https://www.livenation.co.uk — Critical — no automated scanning on checkout/payment flows
+https://www.lineup.com.mx — Critical — no automated scanning on checkout/payment flows
+https://ticketmaster.de — Critical — no automated scanning on checkout/payment flows
+https://ticketmaster.com.mx — Critical — no automated scanning on checkout/payment flows
+https://ticketmaster.com.br — Critical — no automated scanning on checkout/payment flows
+https://ticketmaster.com — Critical — no automated scanning on checkout/payment flows
+https://ticketmaster.co.uk — Critical — no automated scanning on checkout/payment flows
+https://ticketmaster.ca — Critical — no automated scanning on checkout/payment flows
+https://livenation.me — Critical — no automated scanning on checkout/payment flows
+https://livenation.com — Critical — no automated scanning on checkout/payment flows
+https://frontgatetickets.com — Critical — no automated scanning on checkout/payment flows
+https://app.ticketmaster.ie — Critical — fokus API & Authentication
+https://app.ticketmaster.eu — Critical — fokus API & Authentication
+https://app.ticketmaster.com.mx — Critical — fokus API & Authentication
+https://app.ticketmaster.com.au — Critical — fokus API & Authentication
+https://app.ticketmaster.com — Critical — fokus API & Authentication
+https://app.ticketmaster.co.uk — Critical — fokus API & Authentication
+https://app.ticketmaster.ca — Critical — fokus API & Authentication
+https://app.livenation.com — Critical — fokus Authentication
 
 ---
 
@@ -51,6 +72,7 @@ echo "[+] Session: $SESS  Target: $TARGET  $(date)"
 
 ## FASE 1 — RECONNAISSANCE (pasif + aktif ringan)
 
+
 **Tujuan:** kenali teknologi, WAF, subdomain, dan kumpulkan URL + parameter.
 
 **Tool arsenal:** `whatweb` `wafw00f` `lbd` `finalrecon` `parsero` `subfinder` `assetfinder` `findomain` `amass` `metagoofil` `spiderfoot` `gospider` `uro` (+ `httpx`, `katana` kalau tersedia — sangat direkomendasikan).
@@ -76,6 +98,61 @@ gospider -s "https://$TARGET" -d 2 -c 10 -t 5 --quiet -o "$SESS/recon/gospider/"
 cat "$SESS"/recon/gospider/* 2>/dev/null | grep -oE 'https?://[^ ]+' | uro > "$SESS/recon/urls_clean.txt"
 grep -E '\?|=' "$SESS/recon/urls_clean.txt" > "$SESS/recon/urls_params.txt"   # URL ber-parameter
 ```
+- Enumerasi endpoint, form, API, parameter, teknologi, header keamanan
+  (CSP, HSTS, X-Frame-Options, CORS). Petakan semua fungsi autentikasi.
+
+## 1. Analisis Method HTTP  → endpoint: [ENDPOINT]
+- Uji ganti method: GET → POST/PUT/DELETE/PATCH/OPTIONS/HEAD.
+- Amati status code, response body, header `Allow`, perilaku otorisasi.
+- Cek verb tampering untuk bypass auth + header override:
+  `X-HTTP-Method-Override`, `X-Method-Override`.
+
+## 2. Pengujian Form Login  → url: [URL_LOGIN]
+- SQLi deteksi: `' OR '1'='1' -- `, boolean (`' AND 1=1 --` vs `' AND 1=2 --`),
+  error-based, time-based (`' OR SLEEP(3)-- `) untuk konfirmasi non-destruktif.
+- Auth-bypass / mass assignment: `admin=true`, `role=admin`, `isAdmin=1`.
+- Session: fixation, prediktabilitas token, remember-me, bypass MFA.
+- JWT: `alg=none`, weak secret, `kid` injection, token tak diverifikasi.
+- Default/weak credentials.
+
+## 3. Tamper Data (GET & POST)  → parameter: [PARAMETER]
+- Tiap parameter (URL, body, header, cookie): ubah nilai & amati respons.
+- IDOR/BOLA: `id=1` → `id=2`, akses objek akun lain (pakai CREDS A & B).
+- Privilege escalation: `role=user` → `role=admin`.
+- Injeksi per konteks: reflected → XSS; URL param → SSRF/open redirect;
+  template → SSTI; karakter khusus → SQLi/command injection.
+- Catat reflected parameter & perubahan respons mencurigakan.
+
+## 4. Analisis Kode Sisi Klien
+- Review HTML/JS: API/secret key, komentar, endpoint tersembunyi, source maps,
+  feature flag, hardcoded credential, logic flaw validasi klien.
+- Parse JS bundle untuk rute/endpoint internal yang tak tampak di UI.
+
+# OUTPUT
+Tabel: severity (CVSS) | endpoint | deskripsi | langkah reproduksi |
+PoC request/response | dampak | remediasi.
+
+# ======================================================================
+# TOOLS CLI
+# ("Tamper Data" lama sudah pensiun → pakai Burp Suite / OWASP ZAP /
+#  Caido / mitmproxy sebagai proxy intersep modern)
+# ======================================================================
+
+# -- Recon & discovery
+subfinder -d target.com | httpx                 # subdomain hidup
+katana -u https://target                        # crawl endpoint
+gau target.com ; waybackurls target.com         # URL historis
+ffuf -u https://target/FUZZ -w wordlist.txt -mc all -fc 404   # dir/endpoint
+arjun -u https://target/api/endpoint            # parameter tersembunyi
+
+# -- Method tampering (inti "tamper data")
+curl -i -X PUT     https://target/api/users/1 -H "Authorization: Bearer $TOKEN"
+curl -i -X DELETE  https://target/api/users/1
+curl -i -X OPTIONS https://target/api/users/1                 # lihat header Allow
+curl -i -X POST    https://target/api/users/1 -H "X-HTTP-Method-Override: DELETE"
+# -- Auth / JWT
+jwt_tool <TOKEN> -T                             # tampering alg=none, dll
+hashcat -m 16500 jwt.txt wordlist.txt           # crack secret lemah (offline)
 
 ### Pembelajaran & Pohon Keputusan — FASE 1
 | Sinyal yang ditemukan | Artinya | LANJUT KE |
