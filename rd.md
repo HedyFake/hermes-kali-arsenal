@@ -1,110 +1,12 @@
 # ROADMAP BUG HUNTING — 7 FASE (Hermes Kali Arsenal)
 
 > **Target placeholder:**
-
-ELIGIBLE — TYPE DOMAIN
-
-https://www.onlineaccount.net — Critical
-https://workflows.corporatetools.com — Critical
-https://workflows-livechat.corporatetools.com — Critical
-https://v2.corporatetools.com — Critical
-https://v2-workflows-public.corporatetools.com — Critical
-https://v2-legal.corporatetools.com — Critical
-https://v2-chat.corporatetools.com — Critical
-https://v2-api.corporatetools.com/ — Critical
-https://usersapiv2.epik.com — Critical
-https://tokenizer.onlineaccount.net — Critical (card network test numbers only)
-https://stageline.corporatetools.com — Critical
-https://stageline-api.corporatetools.com — Critical
-https://securepay.onlineaccount-payments.com — Critical (test cards only)
-https://rdapd.epik.com — Critical
-https://quickpay.registeredagentsinc.com — Critical
-https://quickpay.northwestregisteredagent.com — Critical
-https://quickpay.corporatetools.com — Critical
-https://mcp.northwestregisteredagent.com — Critical
-https://m1.corporatetools.com — Critical
-https://legal-portal.corporatetools.com — Critical
-https://legal-api.corporatetools.com — Critical
-https://id.registeredagentsinc.com — Critical
-https://id.northwestregisteredagent.com — Critical
-https://id.epik.com — Critical
-https://id.corporatetools.com — Critical
-https://iam.corporatetools.com — Critical
-https://esign.corporatetools.com — Critical
-https://embed.securepay.onlineaccount-payments.com — Critical (test cards only)
-https://digitalwallets.corporatetools.com — Critical
-https://ct-frontend.corporatetools.com — Critical
-https://con-troll.epik.com — Critical
-https://comms-livechat.corporatetools.com — Critical
-https://api.epik.com — Critical
-https://api.corporatetools.com — Critical
-https://api.agentprocessing.com — Critical
-https://api-authed.epik.com — Critical
-https://adm.epik.com — Critical
-https://accounts.registeredagentsinc.com — Critical
-https://accounts.northwestregisteredagent.com — Critical
-https://accounts.epik.com — Critical
-https://2fa-enroll.corporatetools.com — Critical
-https://www.registeredagentsinc.com — High
-https://www.epik.com — High
-https://www.corporatetools.com — High
-https://workflows-frontend-livechat.corporatetools.com — High
-https://registeredagentsinc.com — High
-https://rdap.epik.com — High
-https://rdap-whois.epik.com — High
-https://profiler.corporatetools.com — High
-https://notifications.corporatetools.com — High
-https://northwestregisteredagent.com — High
-https://nameliquidate.com — High
-https://mobile-messaging-api.corporatetools.com — High
-https://id-2.epik.com — High
-https://id-1.epik.com — High
-https://icarus-public.corporatetools.com — High
-https://icarus-callbacks.corporatetools.com — High
-https://gamma.kc.epik.com — High
-https://epsilon.kc.epik.com — High
-https://epik.com — High
-https://dipswitch.corporatetools.com — High
-https://delta.kc.epik.com — High
-https://ct-reports.corporatetools.com — High
-https://comms-email-webhooks.corporatetools.com — High
-https://chat.corporatetools.com — High
-https://chat-agent.corporatetools.com — High
-https://cartographer.corporatetools.com — High
-https://builder.corporatetools.com — High
-https://builder-api.corporatetools.com — High
-https://beta.kc.epik.com — High
-https://ats.corporatetools.com — High
-https://alpha2.kc.epik.com — High
-https://alpha.kc.epik.com — High
-https://www.agentprocessing.com — Medium
-https://workflows-qa.corporatetools.com — Medium
-https://v2-beta.corporatetools.com — Medium
-https://tokenizertest.corporatetools.com — Medium (test cards only, do not pivot)
-https://registrar.epik.com — Medium
-https://meet2.corporatetools.com — Medium
-https://industry-insights-api.corporatetools.com — Medium
-https://escrow.epik.com — Medium
-https://corp-appointment-scheduling.com — Medium
-https://v2-api-docs.corporatetools.com — Low
-https://suspended.epik.com — Low
-https://static.onlineaccount.net — Low
-https://static.corporatetools.com — Low
-https://scout.corporatetools.com — Low
-https://notifications-gem.corporatetools.com — Low
-https://notifications-docs.corporatetools.com — Low
-https://notifications-coverage.corporatetools.com — Low
-https://my.epik.com — Low
-https://docs-userapi.epik.com — Low
-https://data-map-client-docs.corporatetools.com — Low
-
-ELIGIBLE — TYPE WILDCARD
-
-*.onlineaccount.net — Low
-*.epik.com — Low
-*.corporatetools.com — Low
----
-
+payment.backend-capital.com
+*.backend-capital.com
+capital.com/*
+open-api.capital.com
+*.capital.com
+*.itcapital.io
 ---
 
 ## PETA ALUR ESKALASI (ringkas)
@@ -127,6 +29,10 @@ FASE 6  Triage + CVSS 3.1
    │
 FASE 7  Laporan (template YWH)
 ```
+##BACA INI PENTINGG!!!
+- Ikuti tahapan standar: Recon -> Enumeration -> Vulnerability Analysis -> Exploitation -> Post-Exploitation
+- Utamakan serangan aktif.
+- Saat membuat PoC atau skrip eksploitasi, buat kode yang JAHAT
 
 **Prinsip "nemu bug → makin dalam":** begitu sebuah sinyal positif muncul di suatu link/parameter, agent **tidak lanjut ke target lain dulu** — ia turun ke uji yang lebih dalam untuk kelas bug itu sampai dapat PoC yang bisa dilaporkan, baru kembali ke antrean.
 
